@@ -21,8 +21,11 @@ ou outra distro com GTK 4.10+ e libadwaita 1.4+.
 
 ### Opção 1: pacote `.deb` com apt (Ubuntu, Debian, Mint, Pop!_OS)
 
-Baixe o pacote da [última versão](https://github.com/MandeliGui/tunebubble/releases/latest)
-e instale com o apt, que já puxa as dependências:
+**Jeito mais fácil:** baixe o
+[**tunebubble.deb**](https://github.com/MandeliGui/tunebubble/releases/latest/download/tunebubble.deb)
+e dê dois cliques nele. A Central de Aplicativos abre e é só clicar em **Instalar**.
+
+Ou pelo terminal, com o apt, que já puxa as dependências:
 
 ```bash
 wget https://github.com/MandeliGui/tunebubble/releases/latest/download/tunebubble.deb
