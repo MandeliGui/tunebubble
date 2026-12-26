@@ -2,7 +2,7 @@
   <img src="docs/banner.png" alt="Tunebubble" width="800">
 </p>
 
-Um mini player flutuante para Linux: um balãozinho **sempre por cima das janelas**
+Um mini player flutuante para **Linux, Windows e macOS**: um balãozinho **sempre por cima das janelas**
 mostrando a **música, o artista e a capa** do que está tocando no **YouTube Music**
 (ou em qualquer player compatível, como Spotify, VLC, Rhythmbox…).
 
@@ -42,6 +42,8 @@ O balão fica por cima de qualquer janela, enquanto você trabalha:
 ---
 
 ## 📦 Instalação
+
+## 🐧 Linux
 
 ### Requisitos
 
@@ -93,6 +95,51 @@ Para abrir junto com o sistema, use `./install.sh --autostart`.
 ### Opção 3: Flathub
 
 Em breve.
+
+## 🪟 Windows (beta)
+
+Windows 10 ou 11.
+
+1. Baixe o [**Tunebubble-Setup.exe**](https://github.com/MandeliGui/tunebubble/releases/latest/download/Tunebubble-Setup.exe).
+2. Abra o instalador. Como o app não é assinado, o Windows pode mostrar
+   **"O Windows protegeu o computador"**: clique em **Mais informações → Executar assim mesmo**.
+3. Instale (não precisa de administrador). Dá para marcar **"Abrir ao iniciar o Windows"**.
+
+O ícone fica na **bandeja**, perto do relógio.
+
+## 🍎 macOS (beta)
+
+macOS 12 ou mais novo, Mac com chip Apple (M1 ou mais novo).
+
+1. Baixe o [**Tunebubble-macOS.dmg**](https://github.com/MandeliGui/tunebubble/releases/latest/download/Tunebubble-macOS.dmg),
+   abra e arraste o **Tunebubble** para **Aplicativos**.
+2. Na primeira vez, o macOS avisa que não pode verificar o app (ele não é assinado pela Apple).
+   Vá em **Ajustes do Sistema → Privacidade e Segurança**, role até o aviso do Tunebubble e
+   clique em **Abrir mesmo assim**.
+3. O ícone fica na **barra de menus**, no topo da tela (o app não aparece no Dock).
+
+> O macOS não tem uma forma oficial de ler a música que está tocando. O Tunebubble usa o
+> [MediaRemote Adapter](https://github.com/ungive/mediaremote-adapter) e, se ele parar de funcionar,
+> recorre ao AppleScript (Spotify, Música e YouTube Music no Chrome/Brave/Edge). Nesse caso o macOS
+> pede permissão de **Automação**, e no navegador é preciso ativar uma vez
+> **Visualizar → Desenvolvedor → Permitir JavaScript de Eventos Apple**.
+> O visualizador de áudio ainda não está disponível no macOS.
+
+---
+
+## 🔄 Como atualizar
+
+O Tunebubble **avisa sozinho** quando sai uma versão nova: uma notificação com o botão
+**Baixar**, um item no menu do ícone e uma linha nas preferências. Dá para desligar em
+⚙️ → **Verificar atualizações**.
+
+Para atualizar, feche o Tunebubble, baixe a versão nova e instale **por cima**:
+suas configurações são mantidas.
+
+- **Linux (.deb):** baixe o `tunebubble.deb` novo e dê dois cliques, ou
+  `sudo apt install ./tunebubble.deb`
+- **Windows:** rode o `Tunebubble-Setup.exe` novo
+- **macOS:** arraste o app novo do `.dmg` para Aplicativos e substitua
 
 ---
 
@@ -155,9 +202,12 @@ Algumas páginas não mandam a capa para o sistema. Troque de música para testa
 ## 🗑️ Desinstalar
 
 ```bash
-sudo apt remove tunebubble        # se instalou pelo .deb
-./install.sh --uninstall          # se instalou pelo script
+sudo apt remove tunebubble        # Linux, se instalou pelo .deb
+./install.sh --uninstall          # Linux, se instalou pelo script
 ```
+
+- **Windows:** Configurações → Aplicativos → Tunebubble → Desinstalar
+- **macOS:** arraste o Tunebubble de Aplicativos para o Lixo
 
 ---
 
@@ -166,8 +216,14 @@ sudo apt remove tunebubble        # se instalou pelo .deb
 ```bash
 git clone https://github.com/MandeliGui/tunebubble.git
 cd tunebubble
-python3 -m tunebubble
+python3 -m tunebubble                     # versão Linux (GTK)
+
+pip install -r requirements-qt.txt        # versão Windows/macOS (Qt)
+python -m tunebubble_qt                   # também roda no Linux, para testar
 ```
+
+O projeto tem duas interfaces com o mesmo visual e as mesmas configurações:
+**`tunebubble/`** (GTK, Linux) e **`tunebubble_qt/`** (Qt, Windows e macOS).
 
 Como funciona: navegadores e players publicam o que está tocando via **MPRIS**
 (D-Bus). O Tunebubble escuta `org.mpris.MediaPlayer2.*` e mostra o player ativo.
@@ -182,12 +238,17 @@ oferece isso no Wayland.
 | `tunebubble/x11.py` | Sempre por cima e posição |
 | `tunebubble/tray.py` | Ícone na barra superior (StatusNotifierItem) |
 | `tunebubble/visualizer.py` | Visualizador de áudio (GStreamer) |
+| `tunebubble/update.py` | Aviso de versão nova (compartilhado) |
+| `tunebubble_qt/media/` | Fonte da música no Windows (GSMTC) e no macOS (MediaRemote/AppleScript) |
 | `packaging/build-deb.sh` | Gera o `.deb` em `dist/` |
+| `packaging/windows/`, `packaging/macos/` | Instalador do Windows e `.dmg` do macOS |
 | `io.github.MandeliGui.Tunebubble.yml` | Manifesto do Flatpak |
 
 **Gerar uma versão:** atualize `__version__` em `tunebubble/__init__.py` e a
 `<release>` no metainfo, depois `git tag v0.1.0 && git push --tags`. O GitHub
-Actions gera o `.deb` e publica a Release.
+Actions gera o `.deb`, o instalador do Windows e o `.dmg` do macOS e publica a Release.
+Para testar os instaladores sem publicar versão, rode o workflow **Release** manualmente
+(aba Actions → Release → Run workflow): eles ficam disponíveis para download na execução.
 
 Contribuições são bem-vindas! Veja o [guia de contribuição](CONTRIBUTING.md).
 

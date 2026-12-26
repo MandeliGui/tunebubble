@@ -40,6 +40,23 @@ class PreferencesWindow(Adw.PreferencesWindow):
                                       "Mostrar/esconder o balão, preferências e sair"))
         behavior.add(self._source_row())
 
+        from . import __version__
+        from .update import managed_by_store
+        updates = Adw.PreferencesGroup(title="Atualizações")
+        page.add(updates)
+        self.version_row = Adw.ActionRow(title=f"Versão {__version__}",
+                                         subtitle="Você está na versão mais recente")
+        self.update_btn = Gtk.Button(label="Baixar", valign=Gtk.Align.CENTER,
+                                     action_name="app.open-update", visible=False)
+        self.update_btn.add_css_class("suggested-action")
+        self.version_row.add_suffix(self.update_btn)
+        updates.add(self.version_row)
+        if managed_by_store():
+            self.version_row.set_subtitle("Atualizado pela loja de aplicativos")
+        else:
+            updates.add(self._switch_row("Verificar atualizações", "check_updates",
+                                         "Consulta o GitHub ao abrir e uma vez por dia"))
+
         app_group = Adw.PreferencesGroup()
         page.add(app_group)
         quit_btn = Gtk.Button(label="Sair", valign=Gtk.Align.CENTER,
@@ -49,6 +66,10 @@ class PreferencesWindow(Adw.PreferencesWindow):
                                  subtitle="O balão some até você abrir o app de novo")
         quit_row.add_suffix(quit_btn)
         app_group.add(quit_row)
+
+    def show_update(self, version):
+        self.version_row.set_subtitle(f"Nova versão disponível: {version}")
+        self.update_btn.set_visible(True)
 
     def _switch_row(self, title, key, subtitle=None):
         row = Adw.SwitchRow(title=title, active=self.config[key])

@@ -34,8 +34,9 @@ def app_icon():
 
 
 class Tray:
-    def __init__(self, app, window, open_prefs):
+    def __init__(self, app, window, open_prefs, updates):
         self.window = window
+        self.updates = updates
         if sys.platform == "darwin":
             # Menu bar "template" icon: black, macOS recolors it for light/dark.
             icon = _render(SYMBOLIC, "#000000", 44)
@@ -45,6 +46,10 @@ class Tray:
         self.icon = QSystemTrayIcon(icon)
         self.icon.setToolTip("Tunebubble")
         menu = QMenu()
+        self.update_action = QAction("", menu, triggered=updates.open_page, visible=False)
+        menu.addAction(self.update_action)
+        self.update_sep = menu.addSeparator()
+        self.update_sep.setVisible(False)
         self.toggle = QAction("Esconder balão", menu, triggered=window.toggle_from_tray)
         menu.addAction(self.toggle)
         menu.addSeparator()
@@ -55,12 +60,22 @@ class Tray:
         self.icon.setContextMenu(menu)
         if sys.platform != "darwin":  # macOS: any click opens the menu
             self.icon.activated.connect(self._activated)
+        self.icon.messageClicked.connect(updates.open_page)
 
     def _activated(self, reason):
         if reason == QSystemTrayIcon.Trigger:
             self.window.toggle_from_tray()
 
+    def notify(self, title, body):
+        if self.icon.isVisible():
+            self.icon.showMessage(title, body, QSystemTrayIcon.Information, 15000)
+
     def _refresh(self):
+        upd = self.updates.available
+        self.update_action.setVisible(bool(upd))
+        self.update_sep.setVisible(bool(upd))
+        if upd:
+            self.update_action.setText(f"⬆ Atualizar para {upd[0]}")
         self.toggle.setText("Esconder balão" if self.window.isVisible() else "Mostrar balão")
 
     def set_visible(self, visible):

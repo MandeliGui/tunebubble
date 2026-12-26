@@ -19,6 +19,8 @@ DEFAULTS = {
     "show_controls": True,
     "show_visualizer": False,
     "show_tray": True,
+    "check_updates": True,
+    "update_notified": "",  # last version we notified about
     "keep_above": True,
     "hide_when_paused": False,
     "source": "ytmusic",  # "ytmusic" | "any"

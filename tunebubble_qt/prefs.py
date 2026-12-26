@@ -10,7 +10,7 @@ from .config import color_to_string
 
 
 class PreferencesDialog(QDialog):
-    def __init__(self, config, quit_app, parent=None):
+    def __init__(self, config, quit_app, updates, parent=None):
         super().__init__(parent)
         self.config = config
         self.setWindowTitle("Preferências")
@@ -51,6 +51,23 @@ class PreferencesDialog(QDialog):
         form.addRow("Mostrar música de", combo)
         root.addWidget(behavior)
 
+        from tunebubble import __version__
+        upd_box = QGroupBox("Atualizações")
+        form = QFormLayout(upd_box)
+        row = QHBoxLayout()
+        self.version_label = QLabel(f"Versão {__version__}: você está na mais recente")
+        self.update_btn = QPushButton("Baixar")
+        self.update_btn.clicked.connect(updates.open_page)
+        self.update_btn.setVisible(False)
+        row.addWidget(self.version_label, 1)
+        row.addWidget(self.update_btn)
+        form.addRow(row)
+        form.addRow(self._check("Verificar atualizações (consulta o GitHub ao abrir e 1x por dia)",
+                                "check_updates"))
+        root.addWidget(upd_box)
+        if updates.available:
+            self.show_update(updates.available[0])
+
         quit_row = QHBoxLayout()
         quit_row.addWidget(QLabel("Fechar o Tunebubble"))
         quit_row.addStretch(1)
@@ -59,6 +76,11 @@ class PreferencesDialog(QDialog):
         quit_btn.clicked.connect(quit_app)
         quit_row.addWidget(quit_btn)
         root.addLayout(quit_row)
+
+    def show_update(self, version):
+        from tunebubble import __version__
+        self.version_label.setText(f"Versão {__version__}: nova versão {version} disponível")
+        self.update_btn.setVisible(True)
 
     def _check(self, label, key):
         box = QCheckBox(label)

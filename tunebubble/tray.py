@@ -75,7 +75,7 @@ _XML = """
 """
 
 # Menu item ids
-_TOGGLE, _SEP, _PREFS, _QUIT = 1, 2, 3, 4
+_TOGGLE, _SEP, _PREFS, _QUIT, _UPDATE, _SEP2 = 1, 2, 3, 4, 5, 6
 
 
 def _pixmaps():
@@ -177,7 +177,10 @@ class TrayIcon(GObject.Object):
     def _items(self):
         window = self.get_window()
         shown = window is not None and window.get_visible()
-        return [
+        upd = getattr(self.app, "update", None)
+        top = [(_UPDATE, {"label": GLib.Variant("s", f"⬆ Atualizar para {upd[0]}")}),
+               (_SEP2, {"type": GLib.Variant("s", "separator")})] if upd else []
+        return top + [
             (_TOGGLE, {"label": GLib.Variant("s", "Esconder balão" if shown else "Mostrar balão")}),
             (_SEP, {"type": GLib.Variant("s", "separator")}),
             (_PREFS, {"label": GLib.Variant("s", "Preferências")}),
@@ -252,4 +255,6 @@ class TrayIcon(GObject.Object):
             self.app.activate_action("preferences", None)
         elif item_id == _QUIT:
             self.app.quit()
+        elif item_id == _UPDATE:
+            self.app.activate_action("open-update", None)
         return False
