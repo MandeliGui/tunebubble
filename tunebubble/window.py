@@ -6,6 +6,8 @@ import urllib.request
 from gi.repository import Gdk, Gio, GLib, Gtk
 
 from . import x11
+from .marquee import Marquee
+from .mpris import PREFIX
 from .visualizer import Visualizer
 
 try:
@@ -59,8 +61,16 @@ class BubbleWindow(Gtk.ApplicationWindow):
         self.art.set_overflow(Gtk.Overflow.HIDDEN)
         self.art.set_valign(Gtk.Align.CENTER)
 
-        self.title_lbl = Gtk.Label(xalign=0, ellipsize=3)  # Pango.EllipsizeMode.END
-        self.title_lbl.add_css_class("title")
+        self.title_lbl = Marquee("title")
+        self.title_lbl.set_margin_end(18)  # keep clear of the settings gear
+
+        # Clicking the title or the cover brings the player's window forward.
+        for widget in (self.title_lbl, self.art):
+            widget.set_cursor_from_name("pointer")
+            widget.set_tooltip_text("Abrir onde está tocando")
+            click = Gtk.GestureClick(button=Gdk.BUTTON_PRIMARY)
+            click.connect("released", lambda *_: self._open_player())
+            widget.add_controller(click)
         self.artist_lbl = Gtk.Label(xalign=0, ellipsize=3)
         self.artist_lbl.add_css_class("artist")
 
@@ -122,7 +132,7 @@ class BubbleWindow(Gtk.ApplicationWindow):
         self._sync_visualizer()
 
     def _show_placeholder(self):
-        self.title_lbl.set_label("Nada tocando")
+        self.title_lbl.set_text("Nada tocando")
         self.artist_lbl.set_label("Dê play no YouTube Music")
         self.artist_lbl.set_visible(True)
         self._art_url = None
@@ -165,7 +175,7 @@ class BubbleWindow(Gtk.ApplicationWindow):
             self._hide_id = 0
         self.track = track
         self._update_visibility()
-        self.title_lbl.set_label(track.title)
+        self.title_lbl.set_text(track.title)
         self.artist_lbl.set_label(track.artist)
         self.artist_lbl.set_visible(bool(track.artist))
         self.play_btn.set_icon_name("media-playback-pause-symbolic"
@@ -177,6 +187,20 @@ class BubbleWindow(Gtk.ApplicationWindow):
         if not self.get_visible() and not self.user_hidden:
             self.present()
         self._sync_visualizer()
+
+    def _open_player(self):
+        if self.track is None:
+            return
+        title = self.track.title
+
+        def focus_window(bus_name):
+            short = bus_name[len(PREFIX):].split(".")[0].lower()
+            hints = [short] + (["google-chrome"] if short == "chrome" else [])
+            xid = x11.find_window(hints, [title, "youtube music"])
+            if xid:
+                x11.activate(xid)
+
+        self.watcher.raise_player(focus_window)
 
     def _hide_now(self):
         self._hide_id = 0

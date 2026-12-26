@@ -196,3 +196,25 @@ class MprisWatcher(GObject.Object):
                       GLib.Variant("(ss)", (PLAYER_IFACE, "Position")),
                       GLib.VariantType("(v)"), Gio.DBusCallFlags.NONE, 1000,
                       None, done)
+
+    def raise_player(self, fallback):
+        """Bring the player to the front: MPRIS Raise when supported,
+        otherwise fallback(player_name) (Chromium browsers can't Raise)."""
+        if not self.current:
+            return
+        name = self.current.player
+
+        def got(bus, res):
+            try:
+                can = bus.call_finish(res).unpack()[0]
+            except GLib.Error:
+                can = False
+            if can:
+                bus.call(name, OBJ_PATH, "org.mpris.MediaPlayer2", "Raise", None, None,
+                         Gio.DBusCallFlags.NONE, -1, None, None)
+            else:
+                fallback(name)
+
+        self.bus.call(name, OBJ_PATH, PROPS_IFACE, "Get",
+                      GLib.Variant("(ss)", ("org.mpris.MediaPlayer2", "CanRaise")),
+                      GLib.VariantType("(v)"), Gio.DBusCallFlags.NONE, 1000, None, got)

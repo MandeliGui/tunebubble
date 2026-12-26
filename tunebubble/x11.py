@@ -124,3 +124,76 @@ def set_wm_state(xid, above, sticky):
         return True
     finally:
         x.XCloseDisplay(dpy)
+
+
+# --- finding and focusing other windows ------------------------------------
+def _get_property(dpy, xid, name, type_name):
+    """Raw bytes of a window property (or None)."""
+    x = _xlib()
+    if not getattr(x, "_prop_ready", False):
+        x.XGetWindowProperty.argtypes = [
+            ctypes.c_void_p, ctypes.c_ulong, ctypes.c_ulong, ctypes.c_long, ctypes.c_long,
+            ctypes.c_int, ctypes.c_ulong, ctypes.POINTER(ctypes.c_ulong),
+            ctypes.POINTER(ctypes.c_int), ctypes.POINTER(ctypes.c_ulong),
+            ctypes.POINTER(ctypes.c_ulong), ctypes.POINTER(ctypes.c_void_p)]
+        x.XFree.argtypes = [ctypes.c_void_p]
+        x._prop_ready = True
+    prop = x.XInternAtom(dpy, name.encode(), 0)
+    req = x.XInternAtom(dpy, type_name.encode(), 0)
+    atype, afmt = ctypes.c_ulong(), ctypes.c_int()
+    nitems, after, data = ctypes.c_ulong(), ctypes.c_ulong(), ctypes.c_void_p()
+    if x.XGetWindowProperty(dpy, xid, prop, 0, 65536, 0, req, ctypes.byref(atype),
+                            ctypes.byref(afmt), ctypes.byref(nitems), ctypes.byref(after),
+                            ctypes.byref(data)) != 0 or not data.value:
+        return None
+    try:
+        if afmt.value == 32:  # Xlib returns 32-bit items as C longs
+            arr = ctypes.cast(data, ctypes.POINTER(ctypes.c_ulong))
+            return [arr[i] for i in range(nitems.value)]
+        size = nitems.value * (afmt.value // 8)
+        return ctypes.string_at(data, size)
+    finally:
+        x.XFree(data)
+
+
+def find_window(class_hints, title_hints):
+    """Best X11 window whose WM_CLASS contains one of class_hints, preferring
+    titles that contain one of title_hints (earlier hints rank higher)."""
+    dpy = _display()
+    if not dpy:
+        return None
+    x = _xlib()
+    clients = _get_property(dpy, x.XDefaultRootWindow(dpy), "_NET_CLIENT_LIST", "WINDOW") or []
+    best, best_score = None, -1
+    for xid in clients:
+        wm_class = (_get_property(dpy, xid, "WM_CLASS", "STRING") or b"").decode("latin-1").lower()
+        if not any(h in wm_class for h in class_hints):
+            continue
+        title = (_get_property(dpy, xid, "_NET_WM_NAME", "UTF8_STRING") or b"").decode("utf-8", "replace").lower()
+        score = 0
+        for rank, hint in enumerate(title_hints):
+            if hint and hint.lower() in title:
+                score = len(title_hints) - rank
+                break
+        if score > best_score:
+            best, best_score = xid, score
+    return best
+
+
+def activate(xid):
+    """Bring a window to the front (un-minimizing it), like a taskbar would."""
+    dpy = _display()
+    if not dpy:
+        return False
+    x = _xlib()
+    ev = _XEvent()
+    ev.xclient.type = _CLIENT_MESSAGE
+    ev.xclient.send_event = 1
+    ev.xclient.window = xid
+    ev.xclient.message_type = x.XInternAtom(dpy, b"_NET_ACTIVE_WINDOW", 0)
+    ev.xclient.format = 32
+    ev.xclient.data[0] = 2  # source: pager, so focus-stealing prevention allows it
+    x.XSendEvent(dpy, x.XDefaultRootWindow(dpy), 0,
+                 _SUBSTRUCTURE_REDIRECT | _SUBSTRUCTURE_NOTIFY, ctypes.byref(ev))
+    x.XFlush(dpy)
+    return True
