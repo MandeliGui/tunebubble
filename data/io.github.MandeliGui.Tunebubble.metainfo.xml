@@ -38,6 +38,16 @@
     <control>pointing</control>
   </supports>
   <releases>
+    <release version="0.1.1" date="2026-12-26">
+      <description>
+        <ul>
+          <li>New logo and app icon</li>
+          <li>Top-bar icon to show/hide the bubble, open preferences or quit</li>
+          <li>Optional audio visualizer bars</li>
+          <li>Long titles scroll; click the title or cover to open the player</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.0" date="2026-12-26">
       <description>
         <p>First release.</p>
