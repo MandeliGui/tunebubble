@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.png">
-    <img src="docs/logo-light.png" alt="Tunebubble" width="420">
-  </picture>
+  <img src="docs/banner.png" alt="Tunebubble" width="800">
 </p>
 
 Um mini player flutuante para Linux: um balãozinho **sempre por cima das janelas**
