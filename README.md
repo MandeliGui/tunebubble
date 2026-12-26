@@ -1,38 +1,153 @@
-# Tunebubble
+# 🎵 Tunebubble
 
-Mini player flutuante para Linux: um balão sempre por cima das janelas mostrando
-música, artista e capa do que está tocando no YouTube Music (ou em qualquer
-player compatível com MPRIS).
+Um mini player flutuante para Linux: um balãozinho **sempre por cima das janelas**
+mostrando a **música, o artista e a capa** do que está tocando no **YouTube Music**
+(ou em qualquer player compatível, como Spotify, VLC, Rhythmbox…).
 
-## Rodar em desenvolvimento
+- ⏯️ Botões de voltar, play/pause e avançar
+- 📊 Barra de progresso
+- 🎨 Personalizável: cores, opacidade, tamanho, arredondamento e o que aparece
+- 📌 Lembra onde você deixou o balão
+- 🙈 Some sozinho quando nada está tocando
 
-Precisa de Python 3, PyGObject, GTK 4 e libadwaita (no Ubuntu:
-`sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1`).
+---
 
-    python3 -m tunebubble
+## 📦 Instalação
 
-- Arraste o balão para mover.
-- Clique com o botão direito para abrir Preferências ou Sair.
-- Configurações ficam em `~/.config/tunebubble/settings.json`.
+### Requisitos
 
-## Como funciona
+Ubuntu **24.04** ou mais novo, Debian **13**, Linux Mint **22**, Pop!_OS **24.04**,
+ou outra distro com GTK 4.10+ e libadwaita 1.4+.
 
-- Navegadores e players publicam o que está tocando via **MPRIS** (D-Bus).
-  O app escuta `org.mpris.MediaPlayer2.*` e mostra o player que está tocando.
-- Modo "Só YouTube Music": usa `xesam:url` quando o player informa. Brave/Chrome
-  **não** informam a URL, então nesses navegadores qualquer aba tocando aparece
-  (inclusive YouTube comum).
-- "Sempre por cima": o GTK4 não tem isso no Wayland nativo, então o app roda via
-  X11/XWayland e pede `_NET_WM_STATE_ABOVE` ao gerenciador de janelas.
+### Opção 1: pacote `.deb` com apt (Ubuntu, Debian, Mint, Pop!_OS)
 
-## Flatpak
+Baixe o pacote da [última versão](https://github.com/MandeliGui/tunebubble/releases/latest)
+e instale com o apt, que já puxa as dependências:
 
-    flatpak install flathub org.gnome.Platform//51 org.gnome.Sdk//51 org.flatpak.Builder
-    flatpak run org.flatpak.Builder --user --install --force-clean build-dir io.github.MandeliGui.Tunebubble.yml
-    flatpak run io.github.MandeliGui.Tunebubble
+```bash
+wget https://github.com/MandeliGui/tunebubble/releases/latest/download/tunebubble.deb
+sudo apt install ./tunebubble.deb
+```
 
-Publicação no Flathub: https://docs.flathub.org/docs/for-app-authors/submission
+Pronto: procure **Tunebubble** no menu de aplicativos.
 
-## Licença
+> Ao atualizar, repita os dois comandos com a nova versão.
 
-MIT — veja [LICENSE](LICENSE).
+### Opção 2: script de instalação (sem sudo, qualquer distro)
+
+```bash
+# 1. dependências (Ubuntu/Debian/Mint)
+sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 git
+
+# 2. baixar e instalar só para o seu usuário
+git clone https://github.com/MandeliGui/tunebubble.git
+cd tunebubble
+./install.sh
+```
+
+Para abrir junto com o sistema, use `./install.sh --autostart`.
+
+<details>
+<summary>Dependências em outras distros</summary>
+
+| Distro | Comando |
+|---|---|
+| Fedora | `sudo dnf install python3-gobject gtk4 libadwaita` |
+| Arch / Manjaro | `sudo pacman -S python-gobject gtk4 libadwaita` |
+| openSUSE | `sudo zypper install python3-gobject typelib-1_0-Gtk-4_0 typelib-1_0-Adw-1` |
+
+</details>
+
+### Opção 3: Flathub
+
+Em breve.
+
+---
+
+## ▶️ Como usar
+
+1. Abra o **Tunebubble** pelo menu de aplicativos.
+2. Dê play no [YouTube Music](https://music.youtube.com) no navegador.
+3. O balão aparece com a música atual.
+
+- **Mover:** arraste o balão para onde quiser. Ele volta pro mesmo lugar na próxima vez.
+- **Configurar:** clique na ⚙️ engrenagem no canto do balão.
+- **Fechar:** ⚙️ → **Sair**, ou `Ctrl+Q` com o balão selecionado.
+
+### Preferências
+
+| Opção | O que faz |
+|---|---|
+| Opacidade da janela | Deixa o balão inteiro mais transparente |
+| Cores | Fundo, texto/botões e cor da barra de progresso |
+| Arredondamento, largura, capa | Tamanho e formato do balão |
+| Mostrar capa / botões / progresso | Esconde o que você não quer ver |
+| Sempre por cima | Mantém o balão acima das outras janelas |
+| Esconder quando pausado | Some ao pausar, volta ao dar play |
+| Mostrar música de | Só YouTube Music, ou qualquer player |
+
+As configurações ficam em `~/.config/tunebubble/settings.json`.
+
+---
+
+## ❓ Problemas comuns
+
+**O balão não aparece.**
+Confirme que tem música tocando *agora*. Com nada tocando, o app mostra
+"Nada tocando" ao ser aberto e depois some.
+
+**Aparece vídeo do YouTube normal, não só do YouTube Music.**
+Brave, Chrome e outros navegadores baseados no Chromium não informam qual site
+está tocando, então qualquer aba com mídia é aceita. No Firefox e nos apps de
+desktop do YouTube Music a detecção é exata.
+
+**Não fica por cima das janelas (Wayland).**
+O app usa XWayland para isso. Verifique se "Sempre por cima" está ligado e reabra o app.
+
+**A capa não aparece.**
+Algumas páginas não mandam a capa para o sistema. Troque de música para testar.
+
+---
+
+## 🗑️ Desinstalar
+
+```bash
+sudo apt remove tunebubble        # se instalou pelo .deb
+./install.sh --uninstall          # se instalou pelo script
+```
+
+---
+
+## 🛠️ Desenvolvimento
+
+```bash
+git clone https://github.com/MandeliGui/tunebubble.git
+cd tunebubble
+python3 -m tunebubble
+```
+
+Como funciona: navegadores e players publicam o que está tocando via **MPRIS**
+(D-Bus). O Tunebubble escuta `org.mpris.MediaPlayer2.*` e mostra o player ativo.
+O "sempre por cima" usa `_NET_WM_STATE_ABOVE` via X11/XWayland, já que o GTK4 não
+oferece isso no Wayland.
+
+| Arquivo | Papel |
+|---|---|
+| `tunebubble/mpris.py` | Descobre o que está tocando |
+| `tunebubble/window.py` | O balão (layout, estilo, capa, controles) |
+| `tunebubble/prefs.py` | Tela de preferências |
+| `tunebubble/x11.py` | Sempre por cima e posição |
+| `packaging/build-deb.sh` | Gera o `.deb` em `dist/` |
+| `io.github.MandeliGui.Tunebubble.yml` | Manifesto do Flatpak |
+
+**Gerar uma versão:** atualize `__version__` em `tunebubble/__init__.py` e a
+`<release>` no metainfo, depois `git tag v0.1.0 && git push --tags`. O GitHub
+Actions gera o `.deb` e publica a Release.
+
+Contribuições são bem-vindas: abra uma issue ou um pull request.
+
+---
+
+## 📄 Licença
+
+[MIT](LICENSE). Tunebubble não tem relação com o Google nem com o YouTube.

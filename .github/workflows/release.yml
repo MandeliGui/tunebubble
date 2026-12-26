@@ -1,0 +1,30 @@
+name: Release
+
+# Push a tag like v0.1.0 to build the .deb and publish a GitHub Release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  deb:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check version matches tag
+        run: |
+          v=$(python3 -c 'import re;print(re.search(r"\"(.+)\"", open("tunebubble/__init__.py").read()).group(1))')
+          test "v$v" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME != version $v"; exit 1; }
+
+      - name: Build .deb
+        run: packaging/build-deb.sh
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/tunebubble.deb dist/tunebubble_*_all.deb \
+            --title "Tunebubble $GITHUB_REF_NAME" --generate-notes
