@@ -46,6 +46,14 @@
     <control>pointing</control>
   </supports>
   <releases>
+    <release version="0.1.2" date="2026-12-26">
+      <description>
+        <ul>
+          <li>Screenshots and updated store information</li>
+          <li>Flatpak: uses X11 only, needed to keep the bubble on top</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.1" date="2026-12-26">
       <description>
         <ul>
