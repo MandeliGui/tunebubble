@@ -33,8 +33,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/MandeliGui/tunebubble.git
-        tag: v0.1.1
-        commit: 89f4c2187dc3c0b7d8fe802a347daea61157fef2
+        tag: v0.1.2
+        commit: 39d0b3525617974a84579b778b2c12eb9b4d6c29
         x-checker-data:
           type: git
           tag-pattern: ^v([\d.]+)$
