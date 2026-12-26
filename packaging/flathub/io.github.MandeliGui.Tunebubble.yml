@@ -1,0 +1,40 @@
+app-id: io.github.MandeliGui.Tunebubble
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: tunebubble
+finish-args:
+  # X11 only (XWayland on Wayland sessions): keeping the bubble above other
+  # windows and restoring its position need X11; GTK4 has neither on Wayland.
+  - --socket=x11
+  - --share=ipc
+  - --device=dri
+  # Read the song, artist and art from media players (MPRIS).
+  - --talk-name=org.mpris.MediaPlayer2.*
+  # Album art: Chromium-based browsers write it to the host /tmp...
+  - --filesystem=/tmp:ro
+  # ...other players give an https URL.
+  - --share=network
+  # Top-bar icon (StatusNotifierItem).
+  - --talk-name=org.kde.StatusNotifierWatcher
+  # Optional audio visualizer: reads the output monitor.
+  - --socket=pulseaudio
+modules:
+  - name: tunebubble
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 bin/tunebubble /app/bin/tunebubble
+      - mkdir -p /app/share/tunebubble
+      - cp -r tunebubble /app/share/tunebubble/
+      - install -Dm644 data/io.github.MandeliGui.Tunebubble.desktop -t /app/share/applications
+      - install -Dm644 data/io.github.MandeliGui.Tunebubble.metainfo.xml -t /app/share/metainfo
+      - install -Dm644 data/icons/io.github.MandeliGui.Tunebubble.svg -t /app/share/icons/hicolor/scalable/apps
+      - install -Dm644 data/icons/hicolor/symbolic/apps/*.svg -t /app/share/icons/hicolor/symbolic/apps
+    sources:
+      - type: git
+        url: https://github.com/MandeliGui/tunebubble.git
+        tag: v0.1.1
+        commit: 89f4c2187dc3c0b7d8fe802a347daea61157fef2
+        x-checker-data:
+          type: git
+          tag-pattern: ^v([\d.]+)$

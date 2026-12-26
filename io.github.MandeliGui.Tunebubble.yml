@@ -4,10 +4,9 @@ runtime-version: '51'
 sdk: org.gnome.Sdk
 command: tunebubble
 finish-args:
-  # X11 (also via XWayland) is needed to keep the bubble above other windows:
-  # GTK4 has no keep-above on native Wayland.
+  # X11 only (XWayland on Wayland sessions): keeping the bubble above other
+  # windows and restoring its position need X11; GTK4 has neither on Wayland.
   - --socket=x11
-  - --socket=wayland
   - --share=ipc
   - --device=dri
   # Read the song, artist and art from media players (MPRIS).
