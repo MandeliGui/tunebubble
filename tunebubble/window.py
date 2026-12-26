@@ -66,7 +66,6 @@ class BubbleWindow(Gtk.ApplicationWindow):
 
         # Clicking the title or the cover brings the player's window forward.
         for widget in (self.title_lbl, self.art):
-            widget.set_cursor_from_name("pointer")
             widget.set_tooltip_text("Abrir onde está tocando")
             click = Gtk.GestureClick(button=Gdk.BUTTON_PRIMARY)
             click.connect("released", lambda *_: self._open_player())
