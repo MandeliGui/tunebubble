@@ -46,6 +46,14 @@
     <control>pointing</control>
   </supports>
   <releases>
+    <release version="0.2.0" date="2026-12-26">
+      <description>
+        <ul>
+          <li>Notifies when a new version is available</li>
+          <li>Windows and macOS versions (beta)</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.2" date="2026-12-26">
       <description>
         <ul>
