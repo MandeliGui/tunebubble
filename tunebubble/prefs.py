@@ -23,6 +23,12 @@ class PreferencesWindow(Adw.PreferencesWindow):
         look.add(self._switch_row("Mostrar capa", "show_art"))
         look.add(self._switch_row("Mostrar botões", "show_controls"))
         look.add(self._switch_row("Mostrar progresso", "show_progress"))
+        from .visualizer import available
+        viz = self._switch_row("Visualizador de áudio", "show_visualizer",
+                               "Barras que dançam com a música" if available()
+                               else "Indisponível: instale o GStreamer (gstreamer1.0-plugins-good)")
+        viz.set_sensitive(available())
+        look.add(viz)
 
         behavior = Adw.PreferencesGroup(title="Comportamento")
         page.add(behavior)
@@ -30,6 +36,8 @@ class PreferencesWindow(Adw.PreferencesWindow):
             "Sempre por cima", "keep_above",
             "No Wayland, só vale depois de reabrir o app"))
         behavior.add(self._switch_row("Esconder quando pausado", "hide_when_paused"))
+        behavior.add(self._switch_row("Ícone na barra superior", "show_tray",
+                                      "Mostrar/esconder o balão, preferências e sair"))
         behavior.add(self._source_row())
 
         app_group = Adw.PreferencesGroup()

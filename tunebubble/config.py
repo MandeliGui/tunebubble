@@ -17,6 +17,8 @@ DEFAULTS = {
     "show_art": True,
     "show_progress": True,
     "show_controls": True,
+    "show_visualizer": False,
+    "show_tray": True,
     "keep_above": True,
     "hide_when_paused": False,
     "source": "ytmusic",  # "ytmusic" | "any"

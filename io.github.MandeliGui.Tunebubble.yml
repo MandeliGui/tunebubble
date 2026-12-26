@@ -16,6 +16,10 @@ finish-args:
   - --filesystem=/tmp:ro
   # ...other players give an https URL.
   - --share=network
+  # Top-bar icon (StatusNotifierItem).
+  - --talk-name=org.kde.StatusNotifierWatcher
+  # Optional audio visualizer: reads the output monitor.
+  - --socket=pulseaudio
 modules:
   - name: tunebubble
     buildsystem: simple
@@ -26,7 +30,7 @@ modules:
       - install -Dm644 data/io.github.MandeliGui.Tunebubble.desktop -t /app/share/applications
       - install -Dm644 data/io.github.MandeliGui.Tunebubble.metainfo.xml -t /app/share/metainfo
       - install -Dm644 data/icons/io.github.MandeliGui.Tunebubble.svg -t /app/share/icons/hicolor/scalable/apps
-      - install -Dm644 data/icons/hicolor/symbolic/apps/io.github.MandeliGui.Tunebubble.gear-symbolic.svg -t /app/share/icons/hicolor/symbolic/apps
+      - install -Dm644 data/icons/hicolor/symbolic/apps/*.svg -t /app/share/icons/hicolor/symbolic/apps
     sources:
       - type: dir
         path: .

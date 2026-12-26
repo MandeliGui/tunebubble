@@ -11,6 +11,8 @@ mostrando a **música, o artista e a capa** do que está tocando no **YouTube Mu
 
 - ⏯️ Botões de voltar, play/pause e avançar
 - 📊 Barra de progresso
+- 🎚️ Visualizador de áudio opcional: barras que dançam com a música
+- 🔝 Ícone na barra superior para mostrar/esconder o balão
 - 🎨 Personalizável: cores, opacidade, tamanho, arredondamento e o que aparece
 - 📌 Lembra onde você deixou o balão
 - 🙈 Some sozinho quando nada está tocando
@@ -90,6 +92,8 @@ Em breve.
 | Cores | Fundo, texto/botões e cor da barra de progresso |
 | Arredondamento, largura, capa | Tamanho e formato do balão |
 | Mostrar capa / botões / progresso | Esconde o que você não quer ver |
+| Visualizador de áudio | Barras com as frequências da música (desligado por padrão) |
+| Ícone na barra superior | Mostrar/esconder o balão, preferências e sair (ligado por padrão) |
 | Sempre por cima | Mantém o balão acima das outras janelas |
 | Esconder quando pausado | Some ao pausar, volta ao dar play |
 | Mostrar música de | Só YouTube Music, ou qualquer player |
@@ -111,6 +115,15 @@ desktop do YouTube Music a detecção é exata.
 
 **Não fica por cima das janelas (Wayland).**
 O app usa XWayland para isso. Verifique se "Sempre por cima" está ligado e reabra o app.
+
+**Apareceu um ícone de microfone na barra superior.**
+É o visualizador de áudio: para desenhar as barras ele "escuta" o som que sai do
+computador (não o microfone), e o GNOME mostra esse aviso para qualquer captura de
+áudio. Desligue o visualizador nas preferências para o ícone sumir.
+
+**O ícone na barra superior não aparece.**
+No GNOME ele precisa da extensão AppIndicator, que já vem no Ubuntu. Em outras distros:
+`sudo apt install gnome-shell-extension-appindicator` (ou instale pelo site de extensões).
 
 **A capa não aparece.**
 Algumas páginas não mandam a capa para o sistema. Troque de música para testar.
@@ -145,6 +158,8 @@ oferece isso no Wayland.
 | `tunebubble/window.py` | O balão (layout, estilo, capa, controles) |
 | `tunebubble/prefs.py` | Tela de preferências |
 | `tunebubble/x11.py` | Sempre por cima e posição |
+| `tunebubble/tray.py` | Ícone na barra superior (StatusNotifierItem) |
+| `tunebubble/visualizer.py` | Visualizador de áudio (GStreamer) |
 | `packaging/build-deb.sh` | Gera o `.deb` em `dist/` |
 | `io.github.MandeliGui.Tunebubble.yml` | Manifesto do Flatpak |
 

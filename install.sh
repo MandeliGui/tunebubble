@@ -16,6 +16,7 @@ if [[ "${1:-}" == "--uninstall" ]]; then
           "$SHARE/metainfo/$APP_ID.metainfo.xml" \
           "$SHARE/icons/hicolor/scalable/apps/$APP_ID.svg" \
           "$SHARE/icons/hicolor/symbolic/apps/$APP_ID.gear-symbolic.svg" \
+          "$SHARE/icons/hicolor/symbolic/apps/$APP_ID-symbolic.svg" \
           "${XDG_CONFIG_HOME:-$HOME/.config}/autostart/$APP_ID.desktop"
     echo "Tunebubble removido. (Suas configurações ficaram em ~/.config/tunebubble)"
     exit 0
@@ -35,7 +36,7 @@ find "$SHARE/tunebubble" -name __pycache__ -prune -exec rm -rf {} +
 install -Dm644 "data/$APP_ID.desktop" -t "$SHARE/applications"
 install -Dm644 "data/$APP_ID.metainfo.xml" -t "$SHARE/metainfo"
 install -Dm644 "data/icons/$APP_ID.svg" -t "$SHARE/icons/hicolor/scalable/apps"
-install -Dm644 "data/icons/hicolor/symbolic/apps/$APP_ID.gear-symbolic.svg" -t "$SHARE/icons/hicolor/symbolic/apps"
+install -Dm644 data/icons/hicolor/symbolic/apps/*.svg -t "$SHARE/icons/hicolor/symbolic/apps"
 # The menu entry must point at the installed launcher, wherever ~/.local/bin is.
 sed -i "s#^Exec=.*#Exec=$PREFIX/bin/tunebubble#" "$SHARE/applications/$APP_ID.desktop"
 

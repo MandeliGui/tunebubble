@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="6 1 200 200">
+  <!-- Fill-only version of the logo symbol, so the shell can recolor it. -->
+  <path fill="#2e3436" fill-rule="evenodd" d="M168 126a62 62 0 1 1-124 0a62 62 0 1 1 124 0zM148 126a42 42 0 1 0-84 0a42 42 0 1 0 84 0z"/>
+  <path fill="#2e3436" d="M44 24a10 10 0 0 1 20 0v102h-20z"/>
+  <path fill="#2e3436" d="M92.5 101.5a4 4 0 0 1 4.6-.3l31.5 19.4a4 4 0 0 1 0 6.8l-31.5 19.4a4 4 0 0 1-6.1-3.4v-38.8a4 4 0 0 1 1.5-3.1z"/>
+  <circle fill="#2e3436" cx="132" cy="36" r="14"/>
+</svg>

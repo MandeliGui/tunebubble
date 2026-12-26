@@ -15,7 +15,7 @@ find "$ROOT" -name __pycache__ -prune -exec rm -rf {} +
 install -Dm644 "data/$APP_ID.desktop" -t "$ROOT/usr/share/applications"
 install -Dm644 "data/$APP_ID.metainfo.xml" -t "$ROOT/usr/share/metainfo"
 install -Dm644 "data/icons/$APP_ID.svg" -t "$ROOT/usr/share/icons/hicolor/scalable/apps"
-install -Dm644 "data/icons/hicolor/symbolic/apps/$APP_ID.gear-symbolic.svg" -t "$ROOT/usr/share/icons/hicolor/symbolic/apps"
+install -Dm644 data/icons/hicolor/symbolic/apps/*.svg -t "$ROOT/usr/share/icons/hicolor/symbolic/apps"
 install -Dm644 LICENSE "$ROOT/usr/share/doc/tunebubble/copyright"
 
 mkdir -p "$ROOT/DEBIAN"
@@ -25,6 +25,7 @@ Version: $VERSION
 Architecture: all
 Maintainer: Guilherme Mandeli <https://github.com/MandeliGui>
 Depends: python3 (>= 3.10), python3-gi, gir1.2-gtk-4.0 (>= 4.10), gir1.2-adw-1 (>= 1.4), libx11-6
+Recommends: gir1.2-gstreamer-1.0, gstreamer1.0-plugins-good, gstreamer1.0-pulseaudio, gnome-shell-extension-appindicator
 Section: sound
 Priority: optional
 Homepage: https://github.com/MandeliGui/tunebubble

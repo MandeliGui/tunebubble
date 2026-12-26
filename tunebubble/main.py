@@ -40,6 +40,7 @@ def main():
                              flags=Gio.ApplicationFlags.DEFAULT_FLAGS)
             self.window = None
             self.prefs_window = None
+            self.tray = None
 
         def do_startup(self):
             Adw.Application.do_startup(self)
@@ -53,9 +54,16 @@ def main():
             self.set_accels_for_action("app.quit", ["<Control>q"])
             self.hold()  # stay alive while hidden (nothing playing)
 
+            from .tray import TrayIcon
+            self.tray = TrayIcon(self, lambda: self.window)
+            self.tray.set_active(self.config["show_tray"])
+            self.config.connect("changed", lambda _c, key: key == "show_tray"
+                                and self.tray.set_active(self.config["show_tray"]))
+
         def do_activate(self):
             if self.window is None:
                 self.window = BubbleWindow(self, self.config, self.watcher)
+                self.window.connect("notify::visible", lambda *_: self.tray.refresh_menu())
             self.window.reveal()
 
         def do_shutdown(self):

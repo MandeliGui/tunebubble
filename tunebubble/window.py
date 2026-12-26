@@ -6,6 +6,7 @@ import urllib.request
 from gi.repository import Gdk, Gio, GLib, Gtk
 
 from . import x11
+from .visualizer import Visualizer
 
 try:
     import gi
@@ -30,6 +31,7 @@ class BubbleWindow(Gtk.ApplicationWindow):
         self._art_token = 0
         self._art_url = None
         self._hide_id = 0
+        self.user_hidden = False  # hidden from the top-bar menu
         self._placed = False  # saved position restored since the last map?
         self._css = Gtk.CssProvider()
         if os.path.isdir(_SRC_ICONS):
@@ -78,12 +80,15 @@ class BubbleWindow(Gtk.ApplicationWindow):
         row.append(self.art)
         row.append(text)
 
+        self.visualizer = Visualizer(self.config)
+
         self.progress = Gtk.ProgressBar()
         self.progress.add_css_class("progress")
 
         card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         card.add_css_class("card")
         card.append(row)
+        card.append(self.visualizer)
         card.append(self.progress)
 
         # Settings gear in the top-right corner.
@@ -114,6 +119,7 @@ class BubbleWindow(Gtk.ApplicationWindow):
         elif self.track is None:
             self._show_placeholder()
         self.present()
+        self._sync_visualizer()
 
     def _show_placeholder(self):
         self.title_lbl.set_label("Nada tocando")
@@ -128,6 +134,24 @@ class BubbleWindow(Gtk.ApplicationWindow):
         self.controls.set_visible(has_track and self.config["show_controls"])
         self.progress.set_visible(has_track and self.config["show_progress"])
         self.art.set_visible(has_track and self.config["show_art"])
+        self.visualizer.set_visible(has_track and self.config["show_visualizer"])
+        self._sync_visualizer()
+
+    def _sync_visualizer(self):
+        t = self.track
+        self.visualizer.set_running(
+            self.config["show_visualizer"] and self.get_visible()
+            and t is not None and t.status == "Playing")
+
+    def toggle_from_tray(self):
+        if self.get_visible():
+            self.user_hidden = True
+            self.save_position()
+            self.set_visible(False)
+            self._sync_visualizer()
+        else:
+            self.user_hidden = False
+            self.reveal()
 
     def _show_track(self, track):
         if track is None:
@@ -150,14 +174,16 @@ class BubbleWindow(Gtk.ApplicationWindow):
         if track.art_url != self._art_url:
             self._art_url = track.art_url
             self._load_art(track.art_url)
-        if not self.get_visible():
+        if not self.get_visible() and not self.user_hidden:
             self.present()
+        self._sync_visualizer()
 
     def _hide_now(self):
         self._hide_id = 0
         self.save_position()
         self.track = None
         self.set_visible(False)
+        self._sync_visualizer()
         return False
 
     # --- position (X11/XWayland) ----------------------------------------
