@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+import os
+import sys
+
+# Installed (Flatpak) layout: /app/bin/tunebubble + /app/share/tunebubble/tunebubble/
+here = os.path.dirname(os.path.realpath(__file__))
+for candidate in (os.path.join(here, "..", "share", "tunebubble"), os.path.join(here, "..")):
+    if os.path.isdir(os.path.join(candidate, "tunebubble")):
+        sys.path.insert(0, os.path.abspath(candidate))
+        break
+
+from tunebubble.main import main  # noqa: E402
+
+sys.exit(main())

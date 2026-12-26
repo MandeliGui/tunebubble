@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Tunebubble
+Comment=Floating mini player for the music you are listening to
+Comment[pt_BR]=Mini player flutuante com a música que você está ouvindo
+Exec=tunebubble
+Icon=io.github.MandeliGui.Tunebubble
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+Keywords=music;player;mpris;mini;overlay;
+StartupNotify=false

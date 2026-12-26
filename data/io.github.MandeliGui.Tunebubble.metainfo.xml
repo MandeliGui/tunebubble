@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.MandeliGui.Tunebubble</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Tunebubble</name>
+  <summary>Floating mini player for what you are listening to</summary>
+  <summary xml:lang="pt_BR">Mini player flutuante com o que você está ouvindo</summary>
+  <description>
+    <p>
+      Tunebubble shows a small, always-on-top bubble with the song title, artist
+      and album art of the music playing on YouTube Music in your browser, or in
+      any other MPRIS-compatible player.
+    </p>
+    <p>Features:</p>
+    <ul>
+      <li>Play/pause, previous and next controls</li>
+      <li>Progress bar</li>
+      <li>Customizable colors, size, corner radius and visible elements</li>
+      <li>Hides itself when nothing is playing</li>
+    </ul>
+    <p>Tunebubble is not affiliated with Google or YouTube.</p>
+  </description>
+  <launchable type="desktop-id">io.github.MandeliGui.Tunebubble.desktop</launchable>
+  <developer id="io.github.MandeliGui">
+    <name>Guilherme Mandeli</name>
+  </developer>
+  <url type="homepage">https://github.com/MandeliGui/tunebubble</url>
+  <url type="bugtracker">https://github.com/MandeliGui/tunebubble/issues</url>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/MandeliGui/tunebubble/main/screenshots/bubble.png</image>
+      <caption>The floating bubble</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <supports>
+    <control>pointing</control>
+  </supports>
+  <releases>
+    <release version="0.1.0" date="2026-12-26">
+      <description>
+        <p>First release.</p>
+      </description>
+    </release>
+  </releases>
+</component>
