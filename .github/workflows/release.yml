@@ -1,9 +1,12 @@
 name: Release
 
-# Push a tag like v0.1.0 to build the .deb and publish a GitHub Release.
+# Tag vX.Y.Z -> build .deb, Windows installer and macOS dmg, publish a Release.
+# "Run workflow" (manual) -> only builds and keeps them as downloadable
+# artifacts, to test the installers without publishing a version.
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -17,6 +20,7 @@ jobs:
           persist-credentials: false
 
       - name: Check version matches tag
+        if: startsWith(github.ref, 'refs/tags/')
         run: |
           v=$(python3 -c 'import re;print(re.search(r"\"(.+)\"", open("tunebubble/__init__.py").read()).group(1))')
           test "v$v" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME != version $v"; exit 1; }
@@ -24,9 +28,79 @@ jobs:
       - name: Build .deb
         run: packaging/build-deb.sh
 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-deb
+          path: dist/*.deb
+
       - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" dist/tunebubble.deb dist/tunebubble_*_all.deb \
-            --title "Tunebubble $GITHUB_REF_NAME" --generate-notes
+            --repo "$GITHUB_REPOSITORY" --title "Tunebubble $GITHUB_REF_NAME" --generate-notes
+
+  windows:
+    needs: deb
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build installer
+        run: packaging\windows\build.ps1
+
+      - name: Smoke test the packaged app
+        shell: pwsh
+        run: |
+          $env:QT_QPA_PLATFORM = "offscreen"
+          $p = Start-Process dist\Tunebubble\Tunebubble.exe -ArgumentList "--selftest" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "selftest failed: $($p.ExitCode)" }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          path: dist/Tunebubble-Setup.exe
+
+      - name: Add to release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$env:GITHUB_REF_NAME" dist/Tunebubble-Setup.exe --repo "$env:GITHUB_REPOSITORY"
+
+  macos:
+    needs: deb
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build dmg
+        run: packaging/macos/build.sh
+
+      - name: Smoke test the packaged app
+        run: |
+          QT_QPA_PLATFORM=offscreen dist/Tunebubble.app/Contents/MacOS/Tunebubble --selftest
+          A=dist/Tunebubble.app/Contents/Frameworks/tunebubble_qt/vendor/mediaremote-adapter
+          test -f "$A/mediaremote-adapter.pl" && test -d "$A/MediaRemoteAdapter.framework"
+          echo "MediaRemote adapter bundled"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-dmg
+          path: dist/Tunebubble-macOS.dmg
+
+      - name: Add to release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" dist/Tunebubble-macOS.dmg --repo "$GITHUB_REPOSITORY"

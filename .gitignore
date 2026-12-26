@@ -7,3 +7,5 @@ repo/
 .venv/
 .idea/
 dist/
+tunebubble_qt/vendor/
+*.spec

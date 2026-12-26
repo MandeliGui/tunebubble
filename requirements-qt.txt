@@ -1,0 +1,9 @@
+# Windows/macOS version (Qt). Linux uses the GTK version from system packages.
+PySide6-Essentials>=6.6
+numpy>=1.26 ; sys_platform != "darwin"
+soundcard>=0.4.3 ; sys_platform != "darwin"
+winrt-runtime>=2.3 ; sys_platform == "win32"
+winrt-Windows.Foundation>=2.3 ; sys_platform == "win32"
+winrt-Windows.Foundation.Collections>=2.3 ; sys_platform == "win32"
+winrt-Windows.Media.Control>=2.3 ; sys_platform == "win32"
+winrt-Windows.Storage.Streams>=2.3 ; sys_platform == "win32"
