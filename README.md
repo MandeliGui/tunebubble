@@ -22,6 +22,10 @@ mostrando a **música, o artista e a capa** do que está tocando no **YouTube Mu
 ## 📸 Como fica
 
 <p align="center">
+  <img src="docs/screenshots/demo.gif" alt="Demonstração: arrastar o balão, ajustar opacidade, cores, cantos, largura e tamanho da capa" width="800">
+</p>
+
+<p align="center">
   <img src="docs/screenshots/bubble.png" alt="O balão do Tunebubble com capa, música, artista, botões e visualizador de áudio" width="360">
 </p>
 
