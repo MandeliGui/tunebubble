@@ -1,0 +1,47 @@
+name: CI
+
+# Runs on every pull request and push to main. Read-only token: a PR from a
+# fork can't change anything in the repository.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq --no-install-recommends \
+            desktop-file-utils appstream shellcheck python3-gi gir1.2-gtk-4.0 gir1.2-adw-1
+
+      - name: Python compiles
+        run: python3 -m py_compile tunebubble/*.py bin/tunebubble
+
+      - name: Modules import
+        run: |
+          python3 -c "
+          import gi
+          gi.require_version('Gtk', '4.0'); gi.require_version('Adw', '1')
+          import tunebubble.config, tunebubble.mpris, tunebubble.marquee
+          print('ok')"
+
+      - name: Desktop entry and AppStream metadata
+        run: |
+          desktop-file-validate data/*.desktop
+          appstreamcli validate --no-net data/*.metainfo.xml
+
+      - name: Shell scripts
+        run: shellcheck --severity=warning install.sh packaging/build-deb.sh
+
+      - name: Build .deb
+        run: packaging/build-deb.sh

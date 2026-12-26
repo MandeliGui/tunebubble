@@ -189,7 +189,7 @@ oferece isso no Wayland.
 `<release>` no metainfo, depois `git tag v0.1.0 && git push --tags`. O GitHub
 Actions gera o `.deb` e publica a Release.
 
-Contribuições são bem-vindas: abra uma issue ou um pull request.
+Contribuições são bem-vindas! Veja o [guia de contribuição](CONTRIBUTING.md).
 
 ---
 

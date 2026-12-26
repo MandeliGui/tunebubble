@@ -1,0 +1,50 @@
+name: 🐛 Bug
+description: Algo não funciona como deveria
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: O que aconteceu?
+      description: E o que você esperava que acontecesse.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Como reproduzir
+      placeholder: |
+        1. Abri o YouTube Music no Brave
+        2. Cliquei em ...
+  - type: input
+    id: version
+    attributes:
+      label: Versão do Tunebubble
+      placeholder: "0.1.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Como instalou
+      options: [".deb", "install.sh", "Flatpak", "Rodando do código-fonte"]
+    validations:
+      required: true
+  - type: input
+    id: distro
+    attributes:
+      label: Distro e desktop
+      placeholder: "Ubuntu 24.04, GNOME, Wayland"
+    validations:
+      required: true
+  - type: input
+    id: player
+    attributes:
+      label: Navegador / player
+      placeholder: "Brave 1.80, YouTube Music"
+  - type: textarea
+    id: log
+    attributes:
+      label: Saída do terminal
+      description: Rode `tunebubble` no terminal, reproduza o problema e cole o que aparecer.
+      render: shell

@@ -1,0 +1,14 @@
+name: 💡 Sugestão
+description: Uma ideia para o Tunebubble
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Qual é a ideia?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Por que seria útil?
