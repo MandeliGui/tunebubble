@@ -19,6 +19,27 @@ mostrando a **música, o artista e a capa** do que está tocando no **YouTube Mu
 
 ---
 
+## 📸 Como fica
+
+<p align="center">
+  <img src="docs/screenshots/bubble.png" alt="O balão do Tunebubble com capa, música, artista, botões e visualizador de áudio" width="360">
+</p>
+
+O balão fica por cima de qualquer janela, enquanto você trabalha:
+
+<p align="center">
+  <img src="docs/screenshots/desktop.png" alt="Tunebubble flutuando sobre o editor de código" width="800">
+</p>
+
+<details>
+<summary>⚙️ Tela de preferências</summary>
+<p align="center">
+  <img src="docs/screenshots/preferences.png" alt="Preferências do Tunebubble: opacidade, cores, tamanho, visualizador e comportamento" width="420">
+</p>
+</details>
+
+---
+
 ## 📦 Instalação
 
 ### Requisitos

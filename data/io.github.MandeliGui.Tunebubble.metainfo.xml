@@ -22,15 +22,23 @@
     <p>Tunebubble is not affiliated with Google or YouTube.</p>
   </description>
   <launchable type="desktop-id">io.github.MandeliGui.Tunebubble.desktop</launchable>
-  <developer id="io.github.MandeliGui">
+  <developer id="io.github.mandeligui">
     <name>Guilherme Mandeli</name>
   </developer>
   <url type="homepage">https://github.com/MandeliGui/tunebubble</url>
   <url type="bugtracker">https://github.com/MandeliGui/tunebubble/issues</url>
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/MandeliGui/tunebubble/main/screenshots/bubble.png</image>
-      <caption>The floating bubble</caption>
+      <image>https://raw.githubusercontent.com/MandeliGui/tunebubble/main/docs/screenshots/desktop.png</image>
+      <caption>The bubble floating above other windows</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/MandeliGui/tunebubble/main/docs/screenshots/bubble.png</image>
+      <caption>Song, artist, cover, controls and audio visualizer</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/MandeliGui/tunebubble/main/docs/screenshots/preferences.png</image>
+      <caption>Preferences</caption>
     </screenshot>
   </screenshots>
   <content_rating type="oars-1.1"/>
