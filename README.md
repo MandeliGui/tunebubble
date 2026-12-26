@@ -1,4 +1,9 @@
-# 🎵 Tunebubble
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+    <img src="docs/logo-light.svg" alt="Tunebubble" width="420">
+  </picture>
+</p>
 
 Um mini player flutuante para Linux: um balãozinho **sempre por cima das janelas**
 mostrando a **música, o artista e a capa** do que está tocando no **YouTube Music**
