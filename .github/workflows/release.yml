@@ -28,7 +28,7 @@ jobs:
       - name: Build .deb
         run: packaging/build-deb.sh
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: linux-deb
           path: dist/*.deb
@@ -62,7 +62,7 @@ jobs:
           $p = Start-Process dist\Tunebubble\Tunebubble.exe -ArgumentList "--selftest" -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "selftest failed: $($p.ExitCode)" }
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: windows-installer
           path: dist/Tunebubble-Setup.exe
@@ -94,7 +94,7 @@ jobs:
           test -f "$A/mediaremote-adapter.pl" && test -d "$A/MediaRemoteAdapter.framework"
           echo "MediaRemote adapter bundled"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: macos-dmg
           path: dist/Tunebubble-macOS.dmg
